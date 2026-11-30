@@ -94,26 +94,26 @@
     .filter { border: 1.5px solid #e2d4bd; background: var(--white); color: var(--wine); font: 600 .92rem var(--sans); padding: .55rem 1.2rem; border-radius: 999px; cursor: pointer; transition: .2s; }
     .filter:hover { border-color: var(--gold); }
     .filter.on { background: var(--wine); border-color: var(--wine); color: #fff; }
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
     .product { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 36px rgba(78,20,36,.08); display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; animation: rise .5s ease both; }
     .product:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(78,20,36,.14); }
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-    .product figure { margin: 0; position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--linen); }
+    .product figure { margin: 0; position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--linen); }
     .product figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
     .product:hover figure img { transform: scale(1.05); }
     .chip { position: absolute; top: .9rem; inset-inline-start: .9rem; background: var(--gold); color: var(--ink); font-size: .74rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px; }
     .chip.rent { inset-inline-start: auto; inset-inline-end: .9rem; background: rgba(31,21,23,.78); color: #fff; }
-    .p-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+    .p-body { padding: 1rem 1.05rem 1.1rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
     .p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-    .p-body h3 { font-size: 1.3rem; color: var(--wine); margin: 0; }
+    .p-body h3 { font-size: 1.12rem; color: var(--wine); margin: 0; }
     html[lang="ar"] .p-body h3 { font-size: 1.1rem; }
     .p-price { font-weight: 700; color: var(--ink); white-space: nowrap; }
-    .p-body p { font-size: .9rem; color: var(--muted); margin: 0; }
+    .p-body p { font-size: .85rem; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .sizes { display: flex; gap: .35rem; flex-wrap: wrap; }
     .sizes button { border: 1px solid #dccdb4; background: none; font: 600 .78rem var(--sans); color: var(--ink); min-width: 38px; padding: .3rem .5rem; border-radius: 8px; cursor: pointer; }
     .sizes button.on { background: var(--wine); color: #fff; border-color: var(--wine); }
     .p-actions { display: flex; gap: .5rem; margin-top: auto; padding-top: .6rem; }
-    .p-actions .btn { flex: 1; padding: .65rem .8rem; font-size: .9rem; }
+    .p-actions .btn { flex: 1; padding: .55rem .6rem; font-size: .85rem; }
 
     .made { background: var(--linen); }
     .made-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
@@ -176,15 +176,22 @@
       .links { position: absolute; top: 74px; inset-inline: 0; background: var(--wine); flex-direction: column; align-items: stretch; gap: 0; padding: 1rem 4%; display: none; }
       .links.open { display: flex; } .links a { padding: .75rem 0; } .links .btn { justify-content: center; }
       .burger { display: block; }
-      .products { grid-template-columns: repeat(2, 1fr); }
+      .products { grid-template-columns: repeat(3, 1fr); }
       .strip .container { grid-template-columns: 1fr 1fr; }
       .made-grid, .visit { grid-template-columns: 1fr; }
       .made-pics { height: 400px; }
       .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
       .gallery figure:nth-child(4) { grid-row: span 1; }
     }
+    @media (max-width: 700px) {
+      .products { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+      .p-body { padding: .8rem .8rem .9rem; }
+      .p-top { flex-direction: column; gap: .1rem; }
+      .p-body h3 { font-size: 1rem; }
+      .p-body p { display: none; }
+      .p-actions { flex-direction: column; }
+    }
     @media (max-width: 580px) {
-      .products { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
       .strip .container { grid-template-columns: 1fr; }
       section { padding-block: 4.5rem; }
     }

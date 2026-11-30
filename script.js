@@ -12,6 +12,7 @@ const I18N = {
     p_caftan_badge: "Business website",
     p_caftan_desc: "A demo website for a caftan boutique: catalogue with filters, sizes and prices, buy or rent on WhatsApp with a ready-made message, made-to-measure steps and map, in French, Arabic and English.",
     btn_live: "Live demo",
+    btn_more: "Show all projects",
     filter_all: "All",
     filter_web: "Websites & web apps",
     filter_mobile: "Mobile apps",
@@ -101,6 +102,7 @@ const I18N = {
     p_caftan_badge: "Boutique en ligne",
     p_caftan_desc: "Un site de démonstration pour une boutique de caftans : catalogue avec filtres, tailles et prix, achat ou location sur WhatsApp avec message prêt, étapes du sur-mesure et carte, en français, arabe et anglais.",
     btn_live: "Voir le site",
+    btn_more: "Voir tous les projets",
     filter_all: "Tous",
     filter_web: "Sites & apps web",
     filter_mobile: "Apps mobiles",
@@ -190,6 +192,7 @@ const I18N = {
     p_caftan_badge: "متجر",
     p_caftan_desc: "موقع تجريبي لمحل قفاطن: كتالوج بالفلاتر والمقاسات والأسعار، الشراء أو الكراء عبر واتساب برسالة جاهزة، خطوات التفصيل على المقاس وخريطة، بالفرنسية والعربية والإنجليزية.",
     btn_live: "المعاينة الحية",
+    btn_more: "عرض كل المشاريع",
     filter_all: "الكل",
     filter_web: "مواقع وتطبيقات ويب",
     filter_mobile: "تطبيقات الهاتف",
@@ -279,6 +282,7 @@ const I18N = {
     p_caftan_badge: "Tienda online",
     p_caftan_desc: "Una web de demostración para una tienda de caftanes: catálogo con filtros, tallas y precios, compra o alquiler por WhatsApp con mensaje listo, pasos a medida y mapa, en francés, árabe e inglés.",
     btn_live: "Ver demo",
+    btn_more: "Ver todos los proyectos",
     filter_all: "Todos",
     filter_web: "Webs y apps web",
     filter_mobile: "Apps móviles",
@@ -483,8 +487,29 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll(".project").forEach((card) => {
         card.classList.toggle("is-hidden", f !== "all" && card.dataset.cat !== f);
       });
+      applyLimit();
     })
   );
+
+  // Show only the first projects until "Show all" is pressed
+  const LIMIT = 8;
+  let expanded = false;
+  const moreWrap = document.getElementById("more-wrap");
+  const moreBtn = document.getElementById("more-btn");
+  function applyLimit() {
+    const visible = [...document.querySelectorAll(".project:not(.is-hidden)")];
+    visible.forEach((c, i) => c.classList.toggle("is-extra", !expanded && i >= LIMIT));
+    const extra = visible.length - LIMIT;
+    if (moreWrap) moreWrap.hidden = expanded || extra <= 0;
+    const cnt = document.getElementById("more-count");
+    if (cnt) cnt.textContent = extra > 0 ? `(+${extra})` : "";
+  }
+  if (moreBtn) moreBtn.addEventListener("click", () => {
+    expanded = true;
+    moreBtn.setAttribute("aria-expanded", "true");
+    applyLimit();
+  });
+  applyLimit();
 
   // 3D tilt on cards (mouse only)
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
