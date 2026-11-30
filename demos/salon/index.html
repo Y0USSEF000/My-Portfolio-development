@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salon Yasmine — Beauté & Spa (démo)</title>
+  <meta name="description" content="Demo beauty salon website by Youssef Dahi: services and prices, online booking on WhatsApp, gallery, opening hours and map, in French, Arabic and English." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3a1f2e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root {
+      --plum: #3a1f2e;
+      --plum-2: #5a3247;
+      --rose: #d98c9f;
+      --rose-2: #f0b8c4;
+      --blush: #fbf1f2;
+      --petal: #f6e2e5;
+      --ink: #231a1e;
+      --muted: #75666c;
+      --white: #fffcfc;
+      --radius: 20px;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Jost", system-ui, sans-serif;
+    }
+    html[lang="ar"] { --serif: "Noto Kufi Arabic", serif; --sans: "Noto Kufi Arabic", system-ui, sans-serif; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; font: 16px/1.7 var(--sans); color: var(--ink); background: var(--blush); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.12; margin: 0 0 .5em; font-weight: 700; }
+    h2 { font-size: clamp(2.2rem, 4.4vw, 3.2rem); color: var(--plum); }
+    html[lang="ar"] h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+    p { margin: 0 0 1em; }
+    .container { width: min(1140px, 92%); margin-inline: auto; }
+    .eyebrow { color: var(--rose); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; margin-bottom: .5rem; }
+    html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: .95rem; }
+    .muted { color: var(--muted); }
+
+    .demo-bar { background: var(--ink); color: #eadfe2; font-size: .85rem; text-align: center; padding: .45rem 1rem; }
+    .demo-bar a { color: var(--rose-2); font-weight: 600; }
+
+    header { position: sticky; top: 0; z-index: 40; transition: background .3s, box-shadow .3s; }
+    header.scrolled { background: rgba(58, 31, 46, .95); box-shadow: 0 8px 24px rgba(0,0,0,.15); backdrop-filter: blur(8px); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 74px; color: #fff; }
+    .logo { display: flex; align-items: center; gap: .55rem; font-family: var(--serif); font-size: 1.6rem; font-weight: 700; }
+    .logo i { color: var(--rose-2); font-size: 1.5rem; }
+    .links { display: flex; align-items: center; gap: 1.7rem; font-weight: 500; }
+    .links a:not(.btn) { opacity: .88; } .links a:not(.btn):hover { opacity: 1; color: var(--rose-2); }
+    .langs { display: flex; gap: .25rem; background: rgba(255,255,255,.12); border-radius: 999px; padding: .2rem; }
+    .langs button { border: 0; background: none; color: #fff; font: 600 .8rem var(--sans); padding: .35rem .6rem; border-radius: 999px; cursor: pointer; }
+    .langs button.on { background: var(--rose-2); color: var(--plum); }
+    .burger { display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
+
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.45rem; border-radius: 999px; font-weight: 600; border: 0; cursor: pointer; font-family: var(--sans); font-size: 1rem; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-rose { background: var(--rose); color: #fff; box-shadow: 0 10px 25px rgba(217,140,159,.4); }
+    .btn-rose:hover { background: #cf7a8f; }
+    .btn-line { color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+    .btn-line:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+    .btn-small { padding: .5rem 1rem; font-size: .88rem; }
+
+    .hero { position: relative; margin-top: -74px; min-height: 100vh; display: grid; align-items: center; color: #fff; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=1800&q=75&auto=format&fit=crop") center/cover; transform: scale(1.08); animation: zoom 18s ease-out forwards; }
+    @keyframes zoom { to { transform: scale(1); } }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(42,20,32,.93) 0%, rgba(42,20,32,.72) 48%, rgba(42,20,32,.25) 100%); }
+    html[dir="rtl"] .hero::after { background: linear-gradient(-100deg, rgba(42,20,32,.93) 0%, rgba(42,20,32,.72) 48%, rgba(42,20,32,.25) 100%); }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; padding-block: 8rem 5rem; }
+    .hero h1 { font-size: clamp(2.8rem, 6.4vw, 5rem); }
+    html[lang="ar"] .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+    .hero h1 span { color: var(--rose-2); font-style: italic; }
+    html[lang="ar"] .hero h1 span { font-style: normal; }
+    .hero p { font-size: 1.15rem; opacity: .9; max-width: 520px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .hero-info { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 2.8rem; font-size: .95rem; opacity: .9; }
+    .hero-info span { display: flex; align-items: center; gap: .45rem; } .hero-info i { color: var(--rose-2); font-size: 1.15rem; }
+
+    section { padding-block: 6rem; }
+    .head { text-align: center; max-width: 620px; margin: 0 auto 3rem; }
+
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-pics { position: relative; height: 480px; }
+    .about-pics img { position: absolute; border-radius: var(--radius); object-fit: cover; box-shadow: 0 25px 50px rgba(58,31,46,.18); }
+    .about-pics img:nth-of-type(1) { inset: 0 18% 18% 0; width: 82%; height: 82%; }
+    .about-pics img:nth-of-type(2) { width: 50%; height: 52%; inset-inline-end: 0; bottom: 0; border: 6px solid var(--blush); }
+    .about-pics .badge { position: absolute; top: 1.2rem; inset-inline-end: 6%; background: var(--rose); color: #fff; border-radius: 50%; width: 112px; height: 112px; display: grid; place-items: center; text-align: center; font-weight: 600; line-height: 1.1; box-shadow: 0 12px 30px rgba(0,0,0,.2); font-size: .85rem; }
+    .about-pics .badge b { display: block; font-family: var(--serif); font-size: 2.1rem; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.8rem; }
+    .feature { display: flex; gap: .8rem; align-items: flex-start; }
+    .feature i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--petal); color: var(--plum); font-size: 1.3rem; }
+    .feature strong { display: block; } .feature span { font-size: .9rem; color: var(--muted); }
+
+    .services { background: var(--plum); color: #f5e9ec; position: relative; }
+    .services::before { content: ""; position: absolute; inset: 0; opacity: .07; background-image: radial-gradient(circle at 25% 25%, #fff 1.6px, transparent 2px), radial-gradient(circle at 75% 75%, #fff 1.6px, transparent 2px); background-size: 34px 34px; pointer-events: none; }
+    .services h2 { color: #fff; }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 2.8rem; position: relative; }
+    .tab { display: inline-flex; align-items: center; gap: .4rem; border: 1.5px solid rgba(255,255,255,.25); background: none; color: #f5e9ec; font: 500 .95rem var(--sans); padding: .6rem 1.3rem; border-radius: 999px; cursor: pointer; transition: .2s; }
+    .tab:hover { border-color: var(--rose-2); }
+    .tab.on { background: var(--rose-2); border-color: var(--rose-2); color: var(--plum); }
+    .svc-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2.4rem; align-items: stretch; position: relative; }
+    .svc-photo { border-radius: var(--radius); overflow: hidden; min-height: 380px; }
+    .svc-photo img { width: 100%; height: 100%; object-fit: cover; animation: rise .5s ease both; }
+    .prices { list-style: none; margin: 0; padding: 0; }
+    .prices li { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: 1.05rem 0; border-bottom: 1px dashed rgba(255,255,255,.18); animation: rise .5s ease both; }
+    .prices li:last-child { border-bottom: 0; }
+    .prices strong { font-size: 1.08rem; color: #fff; font-weight: 500; }
+    .prices .price { color: var(--rose-2); font-weight: 600; white-space: nowrap; }
+    .prices small { grid-column: 1 / -1; opacity: .7; font-size: .88rem; }
+    .prices .dur { opacity: .6; font-size: .82rem; margin-inline-start: .4rem; }
+    .svc-cta { margin-top: 1.6rem; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+    .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .pack { background: var(--white); border-radius: var(--radius); padding: 2rem 1.8rem; box-shadow: 0 15px 40px rgba(58,31,46,.08); position: relative; transition: transform .3s; }
+    .pack:hover { transform: translateY(-6px); }
+    .pack.hot { background: var(--plum); color: #f5e9ec; }
+    .pack.hot h3, .pack.hot .amount { color: #fff; }
+    .pack .ribbon { position: absolute; top: 1.2rem; inset-inline-end: 1.2rem; background: var(--rose); color: #fff; font-size: .75rem; padding: .2rem .7rem; border-radius: 999px; }
+    .pack h3 { font-size: 1.7rem; color: var(--plum); margin-bottom: .2rem; }
+    html[lang="ar"] .pack h3 { font-size: 1.3rem; }
+    .amount { font-family: var(--serif); font-size: 2.6rem; color: var(--plum); font-weight: 700; }
+    .amount small { font-family: var(--sans); font-size: .95rem; font-weight: 500; opacity: .7; }
+    .pack ul { padding: 0; list-style: none; margin: 1rem 0 1.6rem; }
+    .pack li { display: flex; gap: .5rem; padding: .3rem 0; font-size: .95rem; }
+    .pack li i { color: var(--rose); }
+
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 1rem; }
+    .gallery figure { margin: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+    .gallery figure:nth-child(1) { grid-row: span 2; grid-column: span 2; }
+    .gallery figure:nth-child(4) { grid-row: span 2; }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .gallery figure:hover img { transform: scale(1.07); }
+    .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(20,10,16,.92); display: none; place-items: center; padding: 2rem; }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-height: 86vh; border-radius: 12px; }
+    .lightbox button { position: absolute; top: 1rem; inset-inline-end: 1rem; background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer; }
+
+    .reviews { background: var(--petal); }
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .quote { background: var(--white); border-radius: var(--radius); padding: 1.8rem; box-shadow: 0 12px 30px rgba(58,31,46,.06); }
+    .stars { color: #e6a23c; margin-bottom: .6rem; letter-spacing: .1em; }
+    .quote p { font-style: italic; }
+    html[lang="ar"] .quote p { font-style: normal; }
+    .quote span { font-weight: 600; color: var(--plum); font-size: .92rem; }
+    .note { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 1.4rem; }
+
+    .book { background: linear-gradient(rgba(42,20,32,.88), rgba(42,20,32,.88)), url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1600&q=70&auto=format&fit=crop") center/cover fixed; color: #fff; }
+    .book h2 { color: #fff; }
+    .form { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 920px; margin: 0 auto; }
+    .form label { display: grid; gap: .35rem; font-size: .85rem; opacity: .92; }
+    .form input, .form select { width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font: inherit; }
+    .form select option { color: var(--ink); }
+    .form input::placeholder { color: rgba(255,255,255,.55); }
+    .form .wide { grid-column: span 2; }
+    .form .full { grid-column: 1 / -1; display: flex; justify-content: center; }
+    .ok { display: none; text-align: center; margin: 1.4rem auto 0; max-width: 720px; padding: 1rem; border-radius: 12px; background: rgba(240,184,196,.15); color: var(--rose-2); }
+    .ok.show { display: block; animation: rise .4s ease; }
+
+    .visit { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; }
+    .card { background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: 0 15px 40px rgba(58,31,46,.08); }
+    .hours { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+    .hours li { display: flex; justify-content: space-between; padding: .6rem 0; border-bottom: 1px dashed #ead6da; }
+    .hours li.today { color: var(--plum); font-weight: 600; }
+    .hours li.closed span:last-child { color: var(--rose); }
+    .contact-line { display: flex; gap: .7rem; align-items: center; margin-bottom: .7rem; }
+    .contact-line i { color: var(--rose); font-size: 1.2rem; }
+    .map { border-radius: var(--radius); overflow: hidden; min-height: 380px; box-shadow: 0 15px 40px rgba(58,31,46,.08); }
+    .map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; }
+
+    footer { background: var(--ink); color: #bdaeb3; padding: 2.5rem 0; font-size: .9rem; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
+    .foot a { color: var(--rose-2); }
+
+    .wa { position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 50; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; font-size: 1.8rem; box-shadow: 0 10px 25px rgba(37,211,102,.45); animation: pop 2.5s ease-in-out infinite; }
+    @keyframes pop { 50% { transform: scale(1.08); } }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .links { position: absolute; top: 74px; inset-inline: 0; background: var(--plum); flex-direction: column; align-items: stretch; gap: 0; padding: 1rem 4%; display: none; }
+      .links.open { display: flex; } .links a { padding: .75rem 0; } .links .btn { justify-content: center; }
+      .burger { display: block; }
+      .about, .visit, .svc-wrap { grid-template-columns: 1fr; }
+      .svc-photo { min-height: 260px; max-height: 300px; }
+      .about-pics { height: 380px; }
+      .packs, .quotes { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+      .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+      .gallery figure:nth-child(4) { grid-row: span 1; }
+      .form { grid-template-columns: 1fr 1fr; }
+      .book { background-attachment: scroll; }
+    }
+    @media (max-width: 560px) {
+      .features { grid-template-columns: 1fr; }
+      .form { grid-template-columns: 1fr; } .form .wide { grid-column: auto; }
+      section { padding-block: 4.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar"><span data-t="demo">Site de démonstration — salon fictif, réalisé par</span> <a href="../../">Youssef Dahi</a></div>
+
+  <header id="top-bar">
+    <div class="container nav">
+      <a href="#home" class="logo"><i class="ri-flower-line"></i> Salon Yasmine</a>
+      <nav class="links" id="links">
+        <a href="#about" data-t="nav_about">Le salon</a>
+        <a href="#services" data-t="nav_services">Prestations</a>
+        <a href="#packs" data-t="nav_packs">Forfaits</a>
+        <a href="#visit" data-t="nav_visit">Nous trouver</a>
+        <div class="langs" role="group" aria-label="Language">
+          <button data-lang="fr" class="on">FR</button><button data-lang="ar">ع</button><button data-lang="en">EN</button>
+        </div>
+        <a href="#book" class="btn btn-rose" data-t="nav_book">Prendre RDV</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu"><i class="ri-menu-line"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg" role="img" aria-label="Beauty salon interior"></div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow" data-t="hero_eyebrow">Coiffure · Ongles · Hammam · Maquillage</p>
+          <h1 data-t-html="hero_title">Prenez soin de vous, <span>on s'occupe du reste</span></h1>
+          <p data-t="hero_sub">Un salon 100 % femmes à Salé : coiffure, manucure, hammam traditionnel et maquillage pour tous vos grands jours.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-rose"><i class="ri-calendar-check-line"></i><span data-t="hero_book">Réserver sur WhatsApp</span></a>
+            <a href="#services" class="btn btn-line"><i class="ri-price-tag-3-line"></i><span data-t="hero_prices">Voir les tarifs</span></a>
+          </div>
+          <div class="hero-info">
+            <span><i class="ri-time-line"></i><span data-t="hero_hours">Mar – Dim, 10h – 20h</span></span>
+            <span><i class="ri-map-pin-2-line"></i><span data-t="hero_place">Hay Salam, Salé</span></span>
+            <span><i class="ri-women-line"></i><span data-t="hero_women">100 % femmes</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about">
+        <div class="about-pics reveal">
+          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=900&q=75&auto=format&fit=crop" alt="Hairstylist blow-drying a client's hair" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&q=75&auto=format&fit=crop" alt="Manicure at the salon" loading="lazy">
+          <div class="badge"><div><b>8</b><span data-t="badge">ans d'expérience</span></div></div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow" data-t="about_eyebrow">Le salon</p>
+          <h2 data-t="about_title">Un moment rien que pour vous</h2>
+          <p class="muted" data-t="about_p1">Chez Salon Yasmine, notre équipe de six expertes vous accueille dans un espace calme et lumineux. Produits professionnels, matériel stérilisé et conseils personnalisés à chaque visite.</p>
+          <p class="muted" data-t="about_p2">Une coupe rapide, une manucure entre deux rendez-vous ou la préparation complète de la mariée : réservez en deux clics sur WhatsApp.</p>
+          <div class="features">
+            <div class="feature"><i class="ri-shield-check-line"></i><div><strong data-t="f1">Hygiène stricte</strong><span data-t="f1d">Outils stérilisés à chaque cliente</span></div></div>
+            <div class="feature"><i class="ri-leaf-line"></i><div><strong data-t="f2">Produits naturels</strong><span data-t="f2d">Argan, savon beldi, ghassoul</span></div></div>
+            <div class="feature"><i class="ri-heart-3-line"></i><div><strong data-t="f3">Spécial mariées</strong><span data-t="f3d">Coiffure, maquillage et hammam</span></div></div>
+            <div class="feature"><i class="ri-whatsapp-line"></i><div><strong data-t="f4">RDV sur WhatsApp</strong><span data-t="f4d">Confirmation en moins d'une heure</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="svc_eyebrow">Prestations & tarifs</p>
+          <h2 data-t="svc_title">Nos services</h2>
+          <p style="opacity:.75" data-t="svc_sub">Prix indicatifs en dirhams. Durée approximative entre parenthèses.</p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-cat="hair"><i class="ri-scissors-2-line"></i><span data-t="cat_hair">Coiffure</span></button>
+          <button class="tab" data-cat="nails"><i class="ri-hand-heart-line"></i><span data-t="cat_nails">Ongles</span></button>
+          <button class="tab" data-cat="spa"><i class="ri-drop-line"></i><span data-t="cat_spa">Hammam & soins</span></button>
+          <button class="tab" data-cat="makeup"><i class="ri-brush-line"></i><span data-t="cat_makeup">Maquillage</span></button>
+        </div>
+        <div class="svc-wrap reveal">
+          <div class="svc-photo"><img id="svc-img" alt=""></div>
+          <div>
+            <ul class="prices" id="prices"></ul>
+            <div class="svc-cta"><a href="#book" class="btn btn-rose"><i class="ri-calendar-check-line"></i><span data-t="svc_book">Réserver ce service</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packs">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="packs_eyebrow">Forfaits</p>
+          <h2 data-t="packs_title">Nos formules préférées</h2>
+        </div>
+        <div class="packs" id="packs-grid"></div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="gal_eyebrow">Galerie</p>
+          <h2 data-t="gal_title">L'ambiance du salon</h2>
+        </div>
+        <div class="gallery reveal" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="rev_eyebrow">Avis</p>
+          <h2 data-t="rev_title">Ce que vous pourriez lire ici</h2>
+        </div>
+        <div class="quotes reveal" id="quotes"></div>
+        <p class="note" data-t="rev_note">Exemples d'emplacement pour les avis : sur un vrai site, on affiche les vrais avis Google du salon.</p>
+      </div>
+    </section>
+
+    <section class="book" id="book">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="book_eyebrow">Rendez-vous</p>
+          <h2 data-t="book_title">Réservez votre moment</h2>
+          <p style="opacity:.8" data-t="book_sub">Choisissez un service et un créneau : nous confirmons par WhatsApp dans l'heure.</p>
+        </div>
+        <form class="form reveal" id="form">
+          <label class="wide"><span data-t="b_service">Service</span><select name="service" id="svc-select"></select></label>
+          <label><span data-t="b_date">Date</span><input required type="date" name="date"></label>
+          <label><span data-t="b_time">Heure</span><input required type="time" name="time" value="14:00" min="10:00" max="19:30"></label>
+          <label class="wide"><span data-t="b_name">Prénom</span><input required name="name" autocomplete="given-name" data-ph="ph_name" placeholder="Votre prénom"></label>
+          <label class="wide"><span data-t="b_phone">Téléphone</span><input required name="phone" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></label>
+          <div class="full"><button class="btn btn-rose" type="submit"><i class="ri-whatsapp-line"></i><span data-t="b_send">Envoyer la demande</span></button></div>
+        </form>
+        <p class="ok" id="ok"></p>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="visit_eyebrow">Nous trouver</p>
+          <h2 data-t="visit_title">Horaires & adresse</h2>
+        </div>
+        <div class="visit">
+          <div class="card reveal">
+            <h3 data-t="hours_title">Horaires d'ouverture</h3>
+            <ul class="hours" id="hours"></ul>
+            <div class="contact-line"><i class="ri-map-pin-2-line"></i><span data-t="addr">Avenue des Fleurs, Hay Salam — Salé (adresse fictive)</span></div>
+            <div class="contact-line"><i class="ri-phone-line"></i><span>+212 5 00 00 00 00 <small class="muted" data-t="fake">(numéro de démo)</small></span></div>
+            <div class="contact-line"><i class="ri-instagram-line"></i><span>@salonyasmine.demo</span></div>
+          </div>
+          <div class="map reveal">
+            <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Hay%20Salam%20Sale&z=14&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>© <span id="y"></span> Salon Yasmine — <span data-t="foot">salon fictif, site de démonstration.</span></span>
+      <span><span data-t="made">Site réalisé par</span> <a href="../../">Youssef Dahi</a> · <span data-t="photos">Photos</span>: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+    </div>
+  </footer>
+
+  <a href="#book" class="wa" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+  <div class="lightbox" id="lightbox"><button aria-label="Close"><i class="ri-close-line"></i></button><img alt=""></div>
+
+  <script>
+    const U = (id, w = 800) => `https://images.unsplash.com/${id}?w=${w}&q=72&auto=format&fit=crop`;
+
+    const SERVICES = {
+      hair:   { img: "photo-1634449571010-02389ed0f9b0", items: [["s1", 80, 30], ["s2", 120, 45], ["s3", 250, 90], ["s4", 350, 120], ["s5", 200, 60]] },
+      nails:  { img: "photo-1610992015762-45dca7fa3a85", items: [["s6", 70, 30], ["s7", 150, 60], ["s8", 90, 45], ["s9", 250, 90]] },
+      spa:    { img: "photo-1639162906614-0603b0ae95fd", items: [["s10", 120, 60], ["s11", 250, 90], ["s12", 200, 60], ["s13", 180, 50]] },
+      makeup: { img: "photo-1773688189414-7637b9b138e1", items: [["s14", 200, 45], ["s15", 350, 75], ["s16", 1500, 240]] },
+    };
+    const PACKS = [
+      { k: "p1", price: 299, icons: 3 },
+      { k: "p2", price: 549, icons: 4, hot: true },
+      { k: "p3", price: 2490, icons: 5 },
+    ];
+    const GALLERY = ["photo-1521590832167-7bcbfaa6381f", "photo-1619607146034-5a05296c8f9a", "photo-1774660810725-fb04e002003d", "photo-1706795033728-9232ef548a16", "photo-1512496015851-a90fb38ba796", "photo-1600334089648-b0d9d3028eb2"];
+
+    const T = {
+      fr: {
+        demo: "Site de démonstration — salon fictif, réalisé par",
+        nav_about: "Le salon", nav_services: "Prestations", nav_packs: "Forfaits", nav_visit: "Nous trouver", nav_book: "Prendre RDV",
+        hero_eyebrow: "Coiffure · Ongles · Hammam · Maquillage",
+        hero_title: "Prenez soin de vous, <span>on s'occupe du reste</span>",
+        hero_sub: "Un salon 100 % femmes à Salé : coiffure, manucure, hammam traditionnel et maquillage pour tous vos grands jours.",
+        hero_book: "Réserver sur WhatsApp", hero_prices: "Voir les tarifs", hero_hours: "Mar – Dim, 10h – 20h", hero_place: "Hay Salam, Salé", hero_women: "100 % femmes",
+        badge: "ans d'expérience",
+        about_eyebrow: "Le salon", about_title: "Un moment rien que pour vous",
+        about_p1: "Chez Salon Yasmine, notre équipe de six expertes vous accueille dans un espace calme et lumineux. Produits professionnels, matériel stérilisé et conseils personnalisés à chaque visite.",
+        about_p2: "Une coupe rapide, une manucure entre deux rendez-vous ou la préparation complète de la mariée : réservez en deux clics sur WhatsApp.",
+        f1: "Hygiène stricte", f1d: "Outils stérilisés à chaque cliente", f2: "Produits naturels", f2d: "Argan, savon beldi, ghassoul",
+        f3: "Spécial mariées", f3d: "Coiffure, maquillage et hammam", f4: "RDV sur WhatsApp", f4d: "Confirmation en moins d'une heure",
+        svc_eyebrow: "Prestations & tarifs", svc_title: "Nos services", svc_sub: "Prix indicatifs en dirhams. Durée approximative entre parenthèses.", svc_book: "Réserver ce service",
+        cat_hair: "Coiffure", cat_nails: "Ongles", cat_spa: "Hammam & soins", cat_makeup: "Maquillage",
+        s1: ["Brushing", "Cheveux courts à longs, finition lisse ou wavy."], s2: ["Coupe + brushing", "Diagnostic, coupe sur mesure et mise en forme."],
+        s3: ["Coloration", "Couleur complète, produits sans ammoniaque."], s4: ["Mèches / balayage", "Effet naturel et lumineux, soin inclus."],
+        s5: ["Soin protéine", "Cheveux abîmés : brillance et douceur."],
+        s6: ["Manucure classique", "Limage, cuticules et vernis."], s7: ["Pose gel / capsules", "Tenue jusqu'à 3 semaines."],
+        s8: ["Pédicure", "Bain, gommage, soin des pieds et vernis."], s9: ["Nail art", "Décorations sur mesure, idéal pour les fêtes."],
+        s10: ["Hammam traditionnel", "Savon beldi, gommage au kessa, ghassoul."], s11: ["Hammam royal", "Hammam + masque visage + massage à l'argan."],
+        s12: ["Soin du visage", "Nettoyage profond et hydratation."], s13: ["Massage relaxant", "Huile d'argan, 50 minutes de détente."],
+        s14: ["Maquillage jour", "Léger et lumineux, pour toutes les occasions."], s15: ["Maquillage soirée", "Teint parfait et regard intense, cils inclus."],
+        s16: ["Pack mariée", "Essai, maquillage, coiffure et accompagnement le jour J."],
+        min: "min",
+        packs_eyebrow: "Forfaits", packs_title: "Nos formules préférées", per: "DH", pack_btn: "Je réserve",
+        p1: ["Express", "Pour se faire belle en une heure.", ["Brushing", "Manucure classique", "Thé à la menthe offert"]],
+        p2: ["Journée détente", "Le plus demandé par nos clientes.", ["Hammam traditionnel", "Soin du visage", "Manucure + pédicure", "Brushing"], "Le plus aimé"],
+        p3: ["Mariée", "Votre grand jour, sans stress.", ["Hammam royal la veille", "Essai coiffure & maquillage", "Maquillage + coiffure le jour J", "Pose gel", "Retouches pendant la fête"]],
+        gal_eyebrow: "Galerie", gal_title: "L'ambiance du salon",
+        rev_eyebrow: "Avis", rev_title: "Ce que vous pourriez lire ici",
+        q: [["Équipe adorable, mon brushing a tenu toute la semaine !", "Exemple d'avis"], ["Le hammam royal est un vrai moment de détente, je reviendrai.", "Exemple d'avis"], ["Réservation facile sur WhatsApp et salon très propre.", "Exemple d'avis"]],
+        rev_note: "Exemples d'emplacement pour les avis : sur un vrai site, on affiche les vrais avis Google du salon.",
+        book_eyebrow: "Rendez-vous", book_title: "Réservez votre moment", book_sub: "Choisissez un service et un créneau : nous confirmons par WhatsApp dans l'heure.",
+        b_service: "Service", b_date: "Date", b_time: "Heure", b_name: "Prénom", ph_name: "Votre prénom", b_phone: "Téléphone", b_send: "Envoyer la demande",
+        b_ok: (n, s, d, h) => `Merci ${n} ! Sur un vrai site, votre demande « ${s} » le ${d} à ${h} serait envoyée au salon par WhatsApp.`,
+        visit_eyebrow: "Nous trouver", visit_title: "Horaires & adresse", hours_title: "Horaires d'ouverture",
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], hrs: "10:00 – 20:00", sat: "10:00 – 21:00", closed: "Fermé",
+        addr: "Avenue des Fleurs, Hay Salam — Salé (adresse fictive)", fake: "(numéro de démo)",
+        foot: "salon fictif, site de démonstration.", made: "Site réalisé par", photos: "Photos",
+        title: "Salon Yasmine — Beauté & Spa (démo)",
+      },
+      ar: {
+        demo: "موقع تجريبي — صالون خيالي، من إنجاز",
+        nav_about: "الصالون", nav_services: "الخدمات", nav_packs: "العروض", nav_visit: "موقعنا", nav_book: "احجزي موعد",
+        hero_eyebrow: "تسريحة · أظافر · حمام · مكياج",
+        hero_title: "اعتني بنفسك، <span>والباقي علينا</span>",
+        hero_sub: "صالون خاص بالنساء في سلا: تسريحات، مانيكير، حمام بلدي ومكياج لكل المناسبات.",
+        hero_book: "احجزي عبر واتساب", hero_prices: "شوفي الأثمنة", hero_hours: "من الثلاثاء إلى الأحد، 10:00 – 20:00", hero_place: "حي السلام، سلا", hero_women: "خاص بالنساء",
+        badge: "سنوات خبرة",
+        about_eyebrow: "الصالون", about_title: "لحظة خاصة بيك",
+        about_p1: "في صالون ياسمين، كتستقبلك ستة خبيرات في فضاء هادئ ومضيء. منتجات احترافية، أدوات معقّمة ونصائح على حسب كل زبونة.",
+        about_p2: "قصّة سريعة، مانيكير بين جوج مواعيد ولا تجهيز كامل للعروسة: احجزي بجوج كليكات عبر واتساب.",
+        f1: "نظافة صارمة", f1d: "أدوات معقّمة لكل زبونة", f2: "منتجات طبيعية", f2d: "أركان، صابون بلدي، غاسول",
+        f3: "خاص بالعرايس", f3d: "تسريحة، مكياج وحمام", f4: "مواعيد عبر واتساب", f4d: "تأكيد في أقل من ساعة",
+        svc_eyebrow: "الخدمات والأثمنة", svc_title: "خدماتنا", svc_sub: "الأثمنة بالدرهم وتقريبية. المدة بين قوسين.", svc_book: "احجزي هاد الخدمة",
+        cat_hair: "تسريحة", cat_nails: "أظافر", cat_spa: "حمام وعناية", cat_makeup: "مكياج",
+        s1: ["براشينغ", "شعر قصير ولا طويل، لمسة ناعمة ولا مموجة."], s2: ["قصة + براشينغ", "تشخيص، قصة على المقاس وتسريحة."],
+        s3: ["صباغة", "لون كامل بمنتجات بلا أمونياك."], s4: ["ميش / بالياج", "مظهر طبيعي ومشرق مع عناية."],
+        s5: ["علاج البروتين", "للشعر المتضرر: لمعان ونعومة."],
+        s6: ["مانيكير كلاسيكي", "تشذيب، عناية بالجلدة وطلاء."], s7: ["جيل / كبسولات", "كيبقى حتى 3 أسابيع."],
+        s8: ["باديكير", "حمّام، تقشير، عناية بالرجلين وطلاء."], s9: ["نيل آرت", "زينة على المقاس، مزيانة للمناسبات."],
+        s10: ["حمام بلدي", "صابون بلدي، كيس وغاسول."], s11: ["حمام ملكي", "حمام + ماسك للوجه + مساج بالأركان."],
+        s12: ["عناية بالوجه", "تنظيف عميق وترطيب."], s13: ["مساج للاسترخاء", "زيت الأركان، 50 دقيقة ديال الراحة."],
+        s14: ["مكياج النهار", "خفيف ومشرق لكل المناسبات."], s15: ["مكياج السهرة", "بشرة مثالية ونظرة قوية، مع الرموش."],
+        s16: ["باك العروسة", "تجربة، مكياج، تسريحة ومرافقة نهار العرس."],
+        min: "د",
+        packs_eyebrow: "العروض", packs_title: "العروض المفضلة", per: "درهم", pack_btn: "احجزي",
+        p1: ["إكسبريس", "تولّي زوينة في ساعة.", ["براشينغ", "مانيكير كلاسيكي", "أتاي بالنعناع هدية"]],
+        p2: ["نهار الراحة", "الأكثر طلباً عند زبوناتنا.", ["حمام بلدي", "عناية بالوجه", "مانيكير + باديكير", "براشينغ"], "الأكثر طلباً"],
+        p3: ["العروسة", "نهارك الكبير بلا ضغط.", ["حمام ملكي ليلة قبل", "تجربة التسريحة والمكياج", "مكياج + تسريحة نهار العرس", "جيل للأظافر", "رتوشات خلال الحفلة"]],
+        gal_eyebrow: "المعرض", gal_title: "أجواء الصالون",
+        rev_eyebrow: "الآراء", rev_title: "شنو ممكن تقرا هنا",
+        q: [["فريق زوين بزاف، البراشينغ بقى سيمانة كاملة!", "مثال على رأي"], ["الحمام الملكي لحظة ديال الراحة، غادي نرجع.", "مثال على رأي"], ["الحجز ساهل عبر واتساب والصالون نقي بزاف.", "مثال على رأي"]],
+        rev_note: "أمثلة لمكان الآراء: فالموقع الحقيقي، كنعرضو الآراء الحقيقية ديال Google.",
+        book_eyebrow: "المواعيد", book_title: "احجزي لحظتك", book_sub: "اختاري الخدمة والوقت: كنأكدو عبر واتساب خلال ساعة.",
+        b_service: "الخدمة", b_date: "التاريخ", b_time: "الساعة", b_name: "الاسم", ph_name: "اسمك", b_phone: "الهاتف", b_send: "صيفطي الطلب",
+        b_ok: (n, s, d, h) => `شكراً ${n}! فالموقع الحقيقي، الطلب ديالك «${s}» نهار ${d} على ${h} غادي يوصل للصالون عبر واتساب.`,
+        visit_eyebrow: "موقعنا", visit_title: "الأوقات والعنوان", hours_title: "أوقات العمل",
+        days: ["الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"], hrs: "10:00 – 20:00", sat: "10:00 – 21:00", closed: "مغلق",
+        addr: "شارع الأزهار، حي السلام — سلا (عنوان خيالي)", fake: "(رقم تجريبي)",
+        foot: "صالون خيالي، موقع تجريبي.", made: "من إنجاز", photos: "الصور",
+        title: "صالون ياسمين — تجميل وسبا (تجريبي)",
+      },
+      en: {
+        demo: "Demo website — fictional salon, built by",
+        nav_about: "The salon", nav_services: "Services", nav_packs: "Packages", nav_visit: "Find us", nav_book: "Book now",
+        hero_eyebrow: "Hair · Nails · Hammam · Makeup",
+        hero_title: "Take time for you, <span>we'll do the rest</span>",
+        hero_sub: "A women-only salon in Salé: hair, nails, traditional hammam and makeup for all your big days.",
+        hero_book: "Book on WhatsApp", hero_prices: "See prices", hero_hours: "Tue – Sun, 10am – 8pm", hero_place: "Hay Salam, Salé", hero_women: "Women only",
+        badge: "years of experience",
+        about_eyebrow: "The salon", about_title: "A moment just for you",
+        about_p1: "At Salon Yasmine, our team of six experts welcomes you in a calm, bright space. Professional products, sterilised tools and personal advice at every visit.",
+        about_p2: "A quick cut, a manicure between meetings or the full bridal preparation: book in two clicks on WhatsApp.",
+        f1: "Strict hygiene", f1d: "Tools sterilised for every client", f2: "Natural products", f2d: "Argan, black soap, ghassoul",
+        f3: "Bridal specialists", f3d: "Hair, makeup and hammam", f4: "Book on WhatsApp", f4d: "Confirmed within the hour",
+        svc_eyebrow: "Services & prices", svc_title: "Our services", svc_sub: "Indicative prices in dirhams. Approximate duration in brackets.", svc_book: "Book this service",
+        cat_hair: "Hair", cat_nails: "Nails", cat_spa: "Hammam & care", cat_makeup: "Makeup",
+        s1: ["Blow-dry", "Short to long hair, sleek or wavy finish."], s2: ["Cut + blow-dry", "Consultation, tailored cut and styling."],
+        s3: ["Colour", "Full colour with ammonia-free products."], s4: ["Highlights / balayage", "Natural, bright effect, treatment included."],
+        s5: ["Protein treatment", "For damaged hair: shine and softness."],
+        s6: ["Classic manicure", "Shaping, cuticle care and polish."], s7: ["Gel / extensions", "Lasts up to 3 weeks."],
+        s8: ["Pedicure", "Soak, scrub, foot care and polish."], s9: ["Nail art", "Custom designs, perfect for celebrations."],
+        s10: ["Traditional hammam", "Black soap, kessa scrub, ghassoul."], s11: ["Royal hammam", "Hammam + face mask + argan massage."],
+        s12: ["Facial", "Deep cleanse and hydration."], s13: ["Relaxing massage", "Argan oil, 50 minutes of calm."],
+        s14: ["Day makeup", "Light and glowing, for any occasion."], s15: ["Evening makeup", "Flawless skin and bold eyes, lashes included."],
+        s16: ["Bridal package", "Trial, makeup, hair and support on the big day."],
+        min: "min",
+        packs_eyebrow: "Packages", packs_title: "Our favourite packages", per: "MAD", pack_btn: "Book it",
+        p1: ["Express", "Look your best in one hour.", ["Blow-dry", "Classic manicure", "Free mint tea"]],
+        p2: ["Relax day", "Our clients' favourite.", ["Traditional hammam", "Facial", "Manicure + pedicure", "Blow-dry"], "Most loved"],
+        p3: ["Bride", "Your big day, stress-free.", ["Royal hammam the day before", "Hair & makeup trial", "Makeup + hair on the day", "Gel nails", "Touch-ups during the party"]],
+        gal_eyebrow: "Gallery", gal_title: "Inside the salon",
+        rev_eyebrow: "Reviews", rev_title: "What you could read here",
+        q: [["Lovely team, my blow-dry lasted the whole week!", "Sample review"], ["The royal hammam is pure relaxation, I'll be back.", "Sample review"], ["Easy booking on WhatsApp and a very clean salon.", "Sample review"]],
+        rev_note: "Placeholder reviews: on a real website we show the salon's real Google reviews.",
+        book_eyebrow: "Appointments", book_title: "Book your moment", book_sub: "Pick a service and a time: we'll confirm on WhatsApp within the hour.",
+        b_service: "Service", b_date: "Date", b_time: "Time", b_name: "First name", ph_name: "Your first name", b_phone: "Phone", b_send: "Send request",
+        b_ok: (n, s, d, h) => `Thank you ${n}! On a real website, your request for “${s}” on ${d} at ${h} would be sent to the salon on WhatsApp.`,
+        visit_eyebrow: "Find us", visit_title: "Hours & address", hours_title: "Opening hours",
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], hrs: "10:00 – 20:00", sat: "10:00 – 21:00", closed: "Closed",
+        addr: "Avenue des Fleurs, Hay Salam — Salé (fictional address)", fake: "(demo number)",
+        foot: "fictional salon, demo website.", made: "Website by", photos: "Photos",
+        title: "Salon Yasmine — Beauty & Spa (demo)",
+      },
+    };
+
+    let lang = "fr", cat = "hair";
+    try { lang = localStorage.getItem("sy_lang") || (navigator.language || "fr").slice(0, 2); } catch (e) {}
+    if (!T[lang]) lang = "fr";
+
+    function renderServices() {
+      const t = T[lang], s = SERVICES[cat];
+      const img = document.getElementById("svc-img");
+      img.src = U(s.img, 900); img.alt = t["cat_" + cat];
+      img.style.animation = "none"; img.offsetHeight; img.style.animation = "";
+      document.getElementById("prices").innerHTML = s.items.map(([k, p, m], i) => `
+        <li style="animation-delay:${i * 60}ms">
+          <strong>${t[k][0]}<span class="dur">(${m} ${t.min})</span></strong>
+          <span class="price">${p} ${t.per}</span>
+          <small>${t[k][1]}</small>
+        </li>`).join("");
+    }
+
+    function renderPacks() {
+      const t = T[lang];
+      document.getElementById("packs-grid").innerHTML = PACKS.map((p) => {
+        const [name, sub, list, rib] = t[p.k];
+        return `<article class="pack reveal in ${p.hot ? "hot" : ""}">
+          ${rib ? `<span class="ribbon">${rib}</span>` : ""}
+          <h3>${name}</h3><p class="muted" style="${p.hot ? "color:#e7d5da" : ""}">${sub}</p>
+          <div class="amount">${p.price.toLocaleString("fr-FR")} <small>${t.per}</small></div>
+          <ul>${list.map((x) => `<li><i class="ri-check-line"></i>${x}</li>`).join("")}</ul>
+          <a href="#book" class="btn ${p.hot ? "btn-rose" : "btn-rose"} btn-small" data-pack="${p.k}"><i class="ri-calendar-check-line"></i>${t.pack_btn}</a>
+        </article>`;
+      }).join("");
+      document.querySelectorAll("[data-pack]").forEach((a) => a.addEventListener("click", () => { document.getElementById("svc-select").value = "pack:" + a.dataset.pack; }));
+    }
+
+    function renderSelect() {
+      const t = T[lang], sel = document.getElementById("svc-select"), prev = sel.value;
+      let html = "";
+      Object.keys(SERVICES).forEach((c) => {
+        html += `<optgroup label="${t["cat_" + c]}">` + SERVICES[c].items.map(([k, p]) => `<option value="${k}">${t[k][0]} — ${p} ${t.per}</option>`).join("") + "</optgroup>";
+      });
+      html += `<optgroup label="${t.packs_eyebrow}">` + PACKS.map((p) => `<option value="pack:${p.k}">${t[p.k][0]} — ${p.price} ${t.per}</option>`).join("") + "</optgroup>";
+      sel.innerHTML = html;
+      if (prev) sel.value = prev;
+    }
+
+    function renderQuotes() {
+      const t = T[lang];
+      document.getElementById("quotes").innerHTML = t.q.map(([q, a]) => `<div class="quote"><div class="stars">★★★★★</div><p>“${q}”</p><span>${a}</span></div>`).join("");
+    }
+
+    function renderHours() {
+      const t = T[lang], today = (new Date().getDay() + 6) % 7;
+      document.getElementById("hours").innerHTML = t.days.map((d, i) => {
+        const v = i === 0 ? t.closed : i === 5 ? t.sat : t.hrs;
+        return `<li class="${i === today ? "today" : ""} ${i === 0 ? "closed" : ""}"><span>${d}</span><span>${v}</span></li>`;
+      }).join("");
+    }
+
+    function setLang(l) {
+      lang = l; const t = T[l];
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-t]").forEach((el) => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+      document.querySelectorAll("[data-t-html]").forEach((el) => { el.innerHTML = t[el.dataset.tHtml]; });
+      document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t[el.dataset.ph]; });
+      document.querySelectorAll(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
+      document.title = t.title;
+      renderServices(); renderPacks(); renderSelect(); renderQuotes(); renderHours();
+      document.getElementById("ok").classList.remove("show");
+      try { localStorage.setItem("sy_lang", l); } catch (e) {}
+    }
+
+    document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      cat = b.dataset.cat;
+      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
+      renderServices();
+    }));
+
+    const grid = document.getElementById("gallery-grid"), lb = document.getElementById("lightbox");
+    grid.innerHTML = GALLERY.map((id, i) => `<figure><img src="${U(id, i === 0 ? 1100 : 600)}" data-big="${U(id, 1600)}" alt="Salon photo ${i + 1}" loading="lazy"></figure>`).join("");
+    grid.addEventListener("click", (e) => { const img = e.target.closest("img"); if (!img) return; lb.querySelector("img").src = img.dataset.big; lb.classList.add("open"); });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+    const form = document.getElementById("form");
+    form.date.min = new Date().toISOString().slice(0, 10);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = T[lang], sel = form.service;
+      const label = sel.options[sel.selectedIndex].text.split(" — ")[0];
+      const ok = document.getElementById("ok");
+      ok.textContent = t.b_ok(form.name.value.trim(), label, form.date.value, form.time.value);
+      ok.classList.add("show");
+      form.reset(); form.time.value = "14:00";
+    });
+
+    const bar = document.getElementById("top-bar"), links = document.getElementById("links");
+    const onScroll = () => bar.classList.toggle("scrolled", scrollY > 40);
+    addEventListener("scroll", onScroll); onScroll();
+    document.getElementById("burger").addEventListener("click", () => links.classList.toggle("open"));
+    links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
+
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    document.getElementById("y").textContent = new Date().getFullYear();
+    setLang(lang);
+  </script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maison Lalla — Caftans & Takchitas (démo)</title>
+  <meta name="description" content="Demo boutique website by Youssef Dahi: caftan and takchita catalogue with prices, order and rental on WhatsApp, made-to-measure, in French, Arabic and English." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#4e1424" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #4e1424;
+      --wine-2: #6e2236;
+      --gold: #c8a24e;
+      --gold-2: #e6c77f;
+      --ivory: #faf6ee;
+      --linen: #f1e8d8;
+      --ink: #1f1517;
+      --muted: #74676a;
+      --white: #fffdf8;
+      --radius: 16px;
+      --serif: "Marcellus", Georgia, serif;
+      --sans: "Manrope", system-ui, sans-serif;
+    }
+    html[lang="ar"] { --serif: "Noto Kufi Arabic", serif; --sans: "Noto Kufi Arabic", system-ui, sans-serif; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; font: 16px/1.7 var(--sans); color: var(--ink); background: var(--ivory); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .5em; font-weight: 400; }
+    h2 { font-size: clamp(2rem, 4.2vw, 3rem); color: var(--wine); }
+    html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-weight: 800; }
+    p { margin: 0 0 1em; }
+    .container { width: min(1180px, 92%); margin-inline: auto; }
+    .eyebrow { color: var(--gold); font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: .78rem; margin-bottom: .5rem; }
+    html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: .95rem; }
+    .muted { color: var(--muted); }
+
+    .demo-bar { background: var(--ink); color: #ebe3d6; font-size: .85rem; text-align: center; padding: .45rem 1rem; }
+    .demo-bar a { color: var(--gold-2); font-weight: 600; }
+
+    header { position: sticky; top: 0; z-index: 40; transition: background .3s, box-shadow .3s; }
+    header.scrolled { background: rgba(78, 20, 36, .96); box-shadow: 0 8px 24px rgba(0,0,0,.15); backdrop-filter: blur(8px); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 74px; color: #fff; }
+    .logo { display: flex; flex-direction: column; line-height: 1; font-family: var(--serif); font-size: 1.55rem; letter-spacing: .04em; }
+    .logo small { font-family: var(--sans); font-size: .62rem; letter-spacing: .35em; color: var(--gold-2); margin-top: .3rem; text-transform: uppercase; }
+    html[lang="ar"] .logo small { letter-spacing: 0; font-size: .75rem; }
+    .links { display: flex; align-items: center; gap: 1.7rem; font-weight: 500; }
+    .links a:not(.btn) { opacity: .88; } .links a:not(.btn):hover { opacity: 1; color: var(--gold-2); }
+    .langs { display: flex; gap: .25rem; background: rgba(255,255,255,.12); border-radius: 999px; padding: .2rem; }
+    .langs button { border: 0; background: none; color: #fff; font: 600 .8rem var(--sans); padding: .35rem .6rem; border-radius: 999px; cursor: pointer; }
+    .langs button.on { background: var(--gold); color: var(--ink); }
+    .burger { display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600; border: 0; cursor: pointer; font-family: var(--sans); font-size: 1rem; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: var(--ink); box-shadow: 0 10px 25px rgba(200,162,78,.35); }
+    .btn-gold:hover { background: var(--gold-2); }
+    .btn-line { color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+    .btn-line:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+    .btn-wa { background: #25d366; color: #fff; }
+    .btn-wa:hover { background: #1fb959; }
+    .btn-ghost { background: var(--linen); color: var(--wine); }
+
+    .hero { position: relative; margin-top: -74px; min-height: 100vh; display: grid; align-items: center; color: #fff; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1770712338702-87ce3b131f25?w=1800&q=75&auto=format&fit=crop") center/cover; transform: scale(1.08); animation: zoom 18s ease-out forwards; }
+    @keyframes zoom { to { transform: scale(1); } }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(48,10,22,.93) 0%, rgba(48,10,22,.72) 48%, rgba(48,10,22,.2) 100%); }
+    html[dir="rtl"] .hero::after { background: linear-gradient(-100deg, rgba(48,10,22,.93) 0%, rgba(48,10,22,.72) 48%, rgba(48,10,22,.2) 100%); }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; padding-block: 8rem 5rem; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+    html[lang="ar"] .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.4rem); }
+    .hero h1 span { color: var(--gold-2); }
+    .hero p { font-size: 1.15rem; opacity: .9; max-width: 520px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .hero-info { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 2.8rem; font-size: .95rem; opacity: .9; }
+    .hero-info span { display: flex; align-items: center; gap: .45rem; } .hero-info i { color: var(--gold-2); font-size: 1.15rem; }
+
+    section { padding-block: 6rem; }
+    .head { text-align: center; max-width: 640px; margin: 0 auto 2.6rem; }
+
+    .strip { background: var(--wine); color: #f3e7dc; padding-block: 1.6rem; }
+    .strip .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .strip div { display: flex; align-items: center; gap: .7rem; font-size: .95rem; }
+    .strip i { font-size: 1.6rem; color: var(--gold-2); }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 2.4rem; }
+    .filter { border: 1.5px solid #e2d4bd; background: var(--white); color: var(--wine); font: 600 .92rem var(--sans); padding: .55rem 1.2rem; border-radius: 999px; cursor: pointer; transition: .2s; }
+    .filter:hover { border-color: var(--gold); }
+    .filter.on { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .product { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 36px rgba(78,20,36,.08); display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; animation: rise .5s ease both; }
+    .product:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(78,20,36,.14); }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+    .product figure { margin: 0; position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--linen); }
+    .product figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+    .product:hover figure img { transform: scale(1.05); }
+    .chip { position: absolute; top: .9rem; inset-inline-start: .9rem; background: var(--gold); color: var(--ink); font-size: .74rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px; }
+    .chip.rent { inset-inline-start: auto; inset-inline-end: .9rem; background: rgba(31,21,23,.78); color: #fff; }
+    .p-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+    .p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .p-body h3 { font-size: 1.3rem; color: var(--wine); margin: 0; }
+    html[lang="ar"] .p-body h3 { font-size: 1.1rem; }
+    .p-price { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .p-body p { font-size: .9rem; color: var(--muted); margin: 0; }
+    .sizes { display: flex; gap: .35rem; flex-wrap: wrap; }
+    .sizes button { border: 1px solid #dccdb4; background: none; font: 600 .78rem var(--sans); color: var(--ink); min-width: 38px; padding: .3rem .5rem; border-radius: 8px; cursor: pointer; }
+    .sizes button.on { background: var(--wine); color: #fff; border-color: var(--wine); }
+    .p-actions { display: flex; gap: .5rem; margin-top: auto; padding-top: .6rem; }
+    .p-actions .btn { flex: 1; padding: .65rem .8rem; font-size: .9rem; }
+
+    .made { background: var(--linen); }
+    .made-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .made-pics { position: relative; height: 500px; }
+    .made-pics img { position: absolute; border-radius: var(--radius); object-fit: cover; box-shadow: 0 25px 50px rgba(78,20,36,.18); }
+    .made-pics img:nth-of-type(1) { inset: 0 20% 16% 0; width: 80%; height: 84%; }
+    .made-pics img:nth-of-type(2) { width: 48%; height: 50%; inset-inline-end: 0; bottom: 0; border: 6px solid var(--linen); }
+    .steps { list-style: none; padding: 0; margin: 1.6rem 0 2rem; counter-reset: s; }
+    .steps li { display: grid; grid-template-columns: 48px 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid #e2d4bd; counter-increment: s; }
+    .steps li::before { content: counter(s); width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--wine); color: var(--gold-2); font-family: var(--serif); font-size: 1.3rem; }
+    .steps strong { display: block; color: var(--wine); }
+    .steps span { font-size: .92rem; color: var(--muted); }
+
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 1rem; }
+    .gallery figure { margin: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+    .gallery figure:nth-child(1) { grid-row: span 2; grid-column: span 2; }
+    .gallery figure:nth-child(4) { grid-row: span 2; }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .gallery figure:hover img { transform: scale(1.07); }
+    .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(18,8,11,.92); display: none; place-items: center; padding: 2rem; }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-height: 86vh; border-radius: 12px; }
+    .lightbox button { position: absolute; top: 1rem; inset-inline-end: 1rem; background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer; }
+
+    .visit { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; }
+    .card { background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: 0 15px 40px rgba(78,20,36,.08); }
+    .hours { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+    .hours li { display: flex; justify-content: space-between; padding: .6rem 0; border-bottom: 1px dashed #e2d4bd; }
+    .hours li.today { color: var(--wine); font-weight: 700; }
+    .hours li.closed span:last-child { color: var(--wine-2); }
+    .contact-line { display: flex; gap: .7rem; align-items: center; margin-bottom: .7rem; }
+    .contact-line i { color: var(--gold); font-size: 1.2rem; }
+    .map { border-radius: var(--radius); overflow: hidden; min-height: 380px; box-shadow: 0 15px 40px rgba(78,20,36,.08); }
+    .map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; }
+
+    footer { background: var(--ink); color: #bcb0a6; padding: 2.5rem 0; font-size: .9rem; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
+    .foot a { color: var(--gold-2); }
+
+    .wa { position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 50; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; font-size: 1.8rem; box-shadow: 0 10px 25px rgba(37,211,102,.45); animation: pop 2.5s ease-in-out infinite; border: 0; cursor: pointer; }
+    @keyframes pop { 50% { transform: scale(1.08); } }
+
+    .modal { position: fixed; inset: 0; z-index: 90; background: rgba(18,8,11,.6); display: none; place-items: center; padding: 1.2rem; }
+    .modal.open { display: grid; }
+    .sheet { background: var(--white); border-radius: 20px; width: min(460px, 100%); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: rise .3s ease; }
+    .sheet-head { background: #075e54; color: #fff; display: flex; align-items: center; gap: .7rem; padding: .9rem 1.1rem; }
+    .sheet-head i { font-size: 1.5rem; }
+    .sheet-head b { display: block; } .sheet-head small { opacity: .8; }
+    .sheet-head button { margin-inline-start: auto; background: none; border: 0; color: #fff; font-size: 1.4rem; cursor: pointer; }
+    .chat { background: #ece5dd; padding: 1.2rem; }
+    .bubble { background: #dcf8c6; border-radius: 12px 12px 4px 12px; padding: .8rem 1rem; font-size: .92rem; white-space: pre-line; margin-inline-start: auto; max-width: 92%; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+    html[dir="rtl"] .bubble { border-radius: 12px 12px 12px 4px; }
+    .sheet-foot { padding: 1rem 1.1rem 1.2rem; font-size: .85rem; color: var(--muted); }
+    .sheet-foot .btn { width: 100%; margin-top: .8rem; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 960px) {
+      .links { position: absolute; top: 74px; inset-inline: 0; background: var(--wine); flex-direction: column; align-items: stretch; gap: 0; padding: 1rem 4%; display: none; }
+      .links.open { display: flex; } .links a { padding: .75rem 0; } .links .btn { justify-content: center; }
+      .burger { display: block; }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .strip .container { grid-template-columns: 1fr 1fr; }
+      .made-grid, .visit { grid-template-columns: 1fr; }
+      .made-pics { height: 400px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+      .gallery figure:nth-child(4) { grid-row: span 1; }
+    }
+    @media (max-width: 580px) {
+      .products { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+      .strip .container { grid-template-columns: 1fr; }
+      section { padding-block: 4.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar"><span data-t="demo">Site de démonstration — boutique fictive, réalisé par</span> <a href="../../">Youssef Dahi</a></div>
+
+  <header id="top-bar">
+    <div class="container nav">
+      <a href="#home" class="logo">Maison Lalla <small data-t="logo_sub">Caftans · Salé</small></a>
+      <nav class="links" id="links">
+        <a href="#collection" data-t="nav_collection">Collection</a>
+        <a href="#made" data-t="nav_made">Sur mesure</a>
+        <a href="#gallery" data-t="nav_gallery">Galerie</a>
+        <a href="#visit" data-t="nav_visit">Boutique</a>
+        <div class="langs" role="group" aria-label="Language">
+          <button data-lang="fr" class="on">FR</button><button data-lang="ar">ع</button><button data-lang="en">EN</button>
+        </div>
+        <a href="#collection" class="btn btn-gold" data-t="nav_shop">Voir la collection</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu"><i class="ri-menu-line"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg" role="img" aria-label="Moroccan textiles"></div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow" data-t="hero_eyebrow">Caftans · Takchitas · Sur mesure</p>
+          <h1 data-t-html="hero_title">L'élégance marocaine, <span>cousue main</span></h1>
+          <p data-t="hero_sub">Caftans et takchitas brodés à la main dans notre atelier de la médina. À acheter, à louer ou à créer sur mesure pour vos mariages et fêtes.</p>
+          <div class="hero-actions">
+            <a href="#collection" class="btn btn-gold"><i class="ri-shopping-bag-3-line"></i><span data-t="hero_shop">Découvrir la collection</span></a>
+            <a href="#made" class="btn btn-line"><i class="ri-scissors-cut-line"></i><span data-t="hero_made">Sur mesure</span></a>
+          </div>
+          <div class="hero-info">
+            <span><i class="ri-truck-line"></i><span data-t="hero_ship">Livraison partout au Maroc</span></span>
+            <span><i class="ri-map-pin-2-line"></i><span data-t="hero_place">Médina de Salé</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div class="container">
+        <div><i class="ri-hand-heart-line"></i><span data-t="st1">Broderie faite main</span></div>
+        <div><i class="ri-repeat-line"></i><span data-t="st2">Achat ou location</span></div>
+        <div><i class="ri-ruler-2-line"></i><span data-t="st3">Retouches offertes</span></div>
+        <div><i class="ri-whatsapp-line"></i><span data-t="st4">Commande sur WhatsApp</span></div>
+      </div>
+    </div>
+
+    <section id="collection">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="col_eyebrow">Collection</p>
+          <h2 data-t="col_title">Nos pièces du moment</h2>
+          <p class="muted" data-t="col_sub">Choisissez votre taille, puis commandez ou réservez la location directement sur WhatsApp. Prix en dirhams.</p>
+        </div>
+        <div class="filters" role="tablist">
+          <button class="filter on" data-cat="all" data-t="cat_all">Tout</button>
+          <button class="filter" data-cat="caftan" data-t="cat_caftan">Caftans</button>
+          <button class="filter" data-cat="takchita" data-t="cat_takchita">Takchitas</button>
+          <button class="filter" data-cat="modern" data-t="cat_modern">Moderne</button>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <section class="made" id="made">
+      <div class="container made-grid">
+        <div class="made-pics reveal">
+          <img src="https://images.unsplash.com/photo-1772411535836-493bfc9b6f5f?w=900&q=75&auto=format&fit=crop" alt="Colourful woven textiles" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1762538190295-276692c3d3b1?w=600&q=75&auto=format&fit=crop" alt="Colourful yarn in a Moroccan market" loading="lazy">
+        </div>
+        <div class="reveal">
+          <p class="eyebrow" data-t="made_eyebrow">Sur mesure</p>
+          <h2 data-t="made_title">Votre caftan, à votre image</h2>
+          <p class="muted" data-t="made_p">Tissu, couleur, broderie, coupe : nos couturières créent la pièce dont vous rêvez, prête en trois à quatre semaines.</p>
+          <ol class="steps">
+            <li><div><strong data-t="m1">Envoyez votre idée</strong><span data-t="m1d">Une photo, une couleur ou une inspiration sur WhatsApp.</span></div></li>
+            <li><div><strong data-t="m2">Choix du tissu & mesures</strong><span data-t="m2d">À la boutique ou par vidéo, avec nos conseils.</span></div></li>
+            <li><div><strong data-t="m3">Essayage & retouches</strong><span data-t="m3d">Un essayage avant la finition, retouches incluses.</span></div></li>
+          </ol>
+          <button class="btn btn-gold" data-order="custom"><i class="ri-whatsapp-line"></i><span data-t="made_btn">Demander un devis</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="gal_eyebrow">Galerie</p>
+          <h2 data-t="gal_title">Couleurs & savoir-faire</h2>
+        </div>
+        <div class="gallery reveal" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section id="visit" style="background:var(--linen)">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow" data-t="visit_eyebrow">La boutique</p>
+          <h2 data-t="visit_title">Venez essayer</h2>
+        </div>
+        <div class="visit">
+          <div class="card reveal">
+            <h3 data-t="hours_title">Horaires d'ouverture</h3>
+            <ul class="hours" id="hours"></ul>
+            <div class="contact-line"><i class="ri-map-pin-2-line"></i><span data-t="addr">Rue des Tisserands, Médina — Salé (adresse fictive)</span></div>
+            <div class="contact-line"><i class="ri-phone-line"></i><span>+212 5 00 00 00 00 <small class="muted" data-t="fake">(numéro de démo)</small></span></div>
+            <div class="contact-line"><i class="ri-instagram-line"></i><span>@maisonlalla.demo</span></div>
+          </div>
+          <div class="map reveal">
+            <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Medina%20Sale%20Morocco&z=15&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>© <span id="y"></span> Maison Lalla — <span data-t="foot">boutique fictive, site de démonstration.</span></span>
+      <span><span data-t="made_by">Site réalisé par</span> <a href="../../">Youssef Dahi</a> · <span data-t="photos">Photos</span>: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+    </div>
+  </footer>
+
+  <button class="wa" aria-label="WhatsApp" data-order="hello"><i class="ri-whatsapp-line"></i></button>
+
+  <div class="lightbox" id="lightbox"><button aria-label="Close"><i class="ri-close-line"></i></button><img alt=""></div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-head"><i class="ri-whatsapp-line"></i><div><b>Maison Lalla</b><small data-t="wa_online">en ligne</small></div><button id="modal-x" aria-label="Close"><i class="ri-close-line"></i></button></div>
+      <div class="chat"><div class="bubble" id="bubble"></div></div>
+      <div class="sheet-foot"><span data-t="wa_note">Sur un vrai site, ce bouton ouvre WhatsApp avec ce message déjà écrit, prêt à envoyer à la boutique.</span>
+        <button class="btn btn-wa" id="modal-ok"><i class="ri-check-line"></i><span data-t="wa_ok">Compris</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const U = (id, w = 700) => `https://images.unsplash.com/${id}?w=${w}&q=72&auto=format&fit=crop`;
+
+    const PRODUCTS = [
+      { k: "c1", cat: "caftan", img: "photo-1649109670237-31fcefbac2b6", price: 3200, rent: 600, sizes: ["S", "M", "L", "XL"], tag: "new" },
+      { k: "c2", cat: "caftan", img: "photo-1753192108753-81be0db2f7fe", price: 1900, sizes: ["S", "M", "L"] },
+      { k: "c3", cat: "caftan", img: "photo-1753192108606-b4a2bc9e5661", price: 1650, sizes: ["M", "L", "XL"] },
+      { k: "t1", cat: "takchita", img: "photo-1649109670360-32498fda05b2", price: 5800, rent: 900, sizes: ["S", "M", "L"], tag: "best" },
+      { k: "t2", cat: "takchita", img: "photo-1649109669757-d69d5c38c1b9", price: 4900, rent: 800, sizes: ["M", "L", "XL"] },
+      { k: "n1", cat: "modern", img: "photo-1629200468328-87bf3adfb78b", price: 1450, sizes: ["S", "M", "L"], tag: "new" },
+      { k: "n2", cat: "modern", img: "photo-1781624274278-d73085267b62", price: 1250, sizes: ["S", "M"] },
+      { k: "n3", cat: "modern", img: "photo-1753192105151-afa3e56d8b12", price: 990, sizes: ["S", "M", "L", "XL"] },
+      { k: "t3", cat: "takchita", img: "photo-1649111193765-cedec4bd9469", price: 6500, rent: 1100, sizes: ["S", "M", "L"] },
+    ];
+    const GALLERY = ["photo-1775663764268-bbdfe995bcd0", "photo-1783309239659-8e362412cd21", "photo-1757163588955-0632a9dd7ecc", "photo-1794348647766-99f1232ae6fa", "photo-1769717476866-ac3717d1b314", "photo-1736653491995-c7911884f302"];
+
+    const T = {
+      fr: {
+        demo: "Site de démonstration — boutique fictive, réalisé par", logo_sub: "Caftans · Salé",
+        nav_collection: "Collection", nav_made: "Sur mesure", nav_gallery: "Galerie", nav_visit: "Boutique", nav_shop: "Voir la collection",
+        hero_eyebrow: "Caftans · Takchitas · Sur mesure",
+        hero_title: "L'élégance marocaine, <span>cousue main</span>",
+        hero_sub: "Caftans et takchitas brodés à la main dans notre atelier de la médina. À acheter, à louer ou à créer sur mesure pour vos mariages et fêtes.",
+        hero_shop: "Découvrir la collection", hero_made: "Sur mesure", hero_ship: "Livraison partout au Maroc", hero_place: "Médina de Salé",
+        st1: "Broderie faite main", st2: "Achat ou location", st3: "Retouches offertes", st4: "Commande sur WhatsApp",
+        col_eyebrow: "Collection", col_title: "Nos pièces du moment", col_sub: "Choisissez votre taille, puis commandez ou réservez la location directement sur WhatsApp. Prix en dirhams.",
+        cat_all: "Tout", cat_caftan: "Caftans", cat_takchita: "Takchitas", cat_modern: "Moderne",
+        c1: ["Caftan Zmorrod", "Velours vert émeraude, sfifa dorée faite main."], c2: ["Caftan Andalous", "Crêpe fluide imprimé, ceinture assortie."],
+        c3: ["Caftan Azur", "Bleu nuit et motifs blancs, idéal pour l'été."],
+        t1: ["Takchita Yaqout", "Deux pièces rouge et ivoire, broderie fil d'or."], t2: ["Takchita Lalla", "Mousseline légère et mdamma brodée."],
+        t3: ["Takchita Mariée", "Pièce de cérémonie, perles et sfifa à la main."],
+        n1: ["Robe Dentelle Fès", "Dentelle blanche, coupe moderne et manches longues."], n2: ["Robe Rose Poudré", "Dentelle rose, parfaite pour les fiançailles."],
+        n3: ["Kaftan Riad", "Imprimé vert, léger, pour tous les jours."],
+        tags: { new: "Nouveau", best: "Best-seller" },
+        cur: "DH", rent: "Location", per_day: "DH / jour", size: "Taille",
+        buy: "Commander", rent_btn: "Louer",
+        made_eyebrow: "Sur mesure", made_title: "Votre caftan, à votre image",
+        made_p: "Tissu, couleur, broderie, coupe : nos couturières créent la pièce dont vous rêvez, prête en trois à quatre semaines.",
+        m1: "Envoyez votre idée", m1d: "Une photo, une couleur ou une inspiration sur WhatsApp.",
+        m2: "Choix du tissu & mesures", m2d: "À la boutique ou par vidéo, avec nos conseils.",
+        m3: "Essayage & retouches", m3d: "Un essayage avant la finition, retouches incluses.",
+        made_btn: "Demander un devis",
+        gal_eyebrow: "Galerie", gal_title: "Couleurs & savoir-faire",
+        visit_eyebrow: "La boutique", visit_title: "Venez essayer", hours_title: "Horaires d'ouverture",
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], hrs: "10:00 – 21:00", fri: "15:00 – 21:00", closed: "Fermé",
+        addr: "Rue des Tisserands, Médina — Salé (adresse fictive)", fake: "(numéro de démo)",
+        foot: "boutique fictive, site de démonstration.", made_by: "Site réalisé par", photos: "Photos",
+        wa_online: "en ligne", wa_note: "Sur un vrai site, ce bouton ouvre WhatsApp avec ce message déjà écrit, prêt à envoyer à la boutique.", wa_ok: "Compris",
+        msg_buy: (n, s, p) => `Bonjour Maison Lalla 👋\nJe voudrais commander : ${n}\nTaille : ${s}\nPrix : ${p} DH\nEst-ce disponible ?`,
+        msg_rent: (n, s, p) => `Bonjour Maison Lalla 👋\nJe voudrais louer : ${n}\nTaille : ${s}\nPrix : ${p} DH / jour\nDate de la fête : …`,
+        msg_custom: "Bonjour Maison Lalla 👋\nJe voudrais un caftan sur mesure.\nOccasion : …\nCouleur préférée : …\nJe vous envoie une photo d'inspiration.",
+        msg_hello: "Bonjour Maison Lalla 👋\nJ'ai une question sur vos caftans.",
+        title: "Maison Lalla — Caftans & Takchitas (démo)",
+      },
+      ar: {
+        demo: "موقع تجريبي — محل خيالي، من إنجاز", logo_sub: "قفاطن · سلا",
+        nav_collection: "المجموعة", nav_made: "على المقاس", nav_gallery: "المعرض", nav_visit: "المحل", nav_shop: "شوفي المجموعة",
+        hero_eyebrow: "قفاطن · تكاشط · على المقاس",
+        hero_title: "الأناقة المغربية، <span>مخيّطة باليد</span>",
+        hero_sub: "قفاطن وتكاشط مطرّزة باليد فالمشغل ديالنا فالمدينة القديمة. للشرا، للكرا ولا على المقاس للأعراس والحفلات.",
+        hero_shop: "اكتشفي المجموعة", hero_made: "على المقاس", hero_ship: "التوصيل لكل المغرب", hero_place: "المدينة القديمة، سلا",
+        st1: "طرز يدوي", st2: "شرا ولا كرا", st3: "تعديلات بالمجان", st4: "الطلب عبر واتساب",
+        col_eyebrow: "المجموعة", col_title: "القطع ديال هاد الموسم", col_sub: "اختاري المقاس ديالك، ومن بعد اطلبي ولا احجزي الكرا مباشرة عبر واتساب. الأثمنة بالدرهم.",
+        cat_all: "الكل", cat_caftan: "قفاطن", cat_takchita: "تكاشط", cat_modern: "عصري",
+        c1: ["قفطان زمرد", "قطيفة خضرا زمردية وسفيفة ذهبية باليد."], c2: ["قفطان أندلسي", "كريب خفيف مطبوع مع حزام."],
+        c3: ["قفطان أزور", "زرق غامق برسومات بيضا، مزيان للصيف."],
+        t1: ["تكشيطة ياقوت", "جوج قطع حمر وعاجي، طرز بخيط الذهب."], t2: ["تكشيطة لالة", "موسلين خفيف ومضمة مطرزة."],
+        t3: ["تكشيطة العروسة", "قطعة للمناسبات، جوهر وسفيفة باليد."],
+        n1: ["كسوة دانتيل فاس", "دانتيل بيض، تفصالة عصرية وكمام طوال."], n2: ["كسوة وردي", "دانتيل وردي، مزيانة للخطوبة."],
+        n3: ["قفطان رياض", "مطبوع أخضر وخفيف للاستعمال اليومي."],
+        tags: { new: "جديد", best: "الأكثر مبيعاً" },
+        cur: "درهم", rent: "كرا", per_day: "درهم / نهار", size: "المقاس",
+        buy: "اطلبي", rent_btn: "كري",
+        made_eyebrow: "على المقاس", made_title: "القفطان ديالك، على ذوقك",
+        made_p: "الثوب، اللون، الطرز والتفصالة: الخياطات ديالنا كيصاوبو القطعة اللي كتحلمي بيها، واجدة فثلاثة حتى ربعة سيمانات.",
+        m1: "صيفطي الفكرة ديالك", m1d: "تصويرة، لون ولا إلهام عبر واتساب.",
+        m2: "اختيار الثوب والقياسات", m2d: "فالمحل ولا بالفيديو، مع النصائح ديالنا.",
+        m3: "التجربة والتعديلات", m3d: "تجربة قبل اللمسة الأخيرة، والتعديلات داخلة.",
+        made_btn: "طلب ثمن",
+        gal_eyebrow: "المعرض", gal_title: "ألوان وحرفة",
+        visit_eyebrow: "المحل", visit_title: "مرحبا بيك تجربي", hours_title: "أوقات العمل",
+        days: ["الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"], hrs: "10:00 – 21:00", fri: "15:00 – 21:00", closed: "مغلق",
+        addr: "زنقة النساجين، المدينة القديمة — سلا (عنوان خيالي)", fake: "(رقم تجريبي)",
+        foot: "محل خيالي، موقع تجريبي.", made_by: "من إنجاز", photos: "الصور",
+        wa_online: "متصل", wa_note: "فالموقع الحقيقي، هاد الزر كيحل واتساب بهاد الرسالة مكتوبة، واجدة تتصيفط للمحل.", wa_ok: "فهمت",
+        msg_buy: (n, s, p) => `السلام عليكم Maison Lalla 👋\nبغيت نطلب: ${n}\nالمقاس: ${s}\nالثمن: ${p} درهم\nواش موجود؟`,
+        msg_rent: (n, s, p) => `السلام عليكم Maison Lalla 👋\nبغيت نكري: ${n}\nالمقاس: ${s}\nالثمن: ${p} درهم / نهار\nتاريخ الحفلة: …`,
+        msg_custom: "السلام عليكم Maison Lalla 👋\nبغيت قفطان على المقاس.\nالمناسبة: …\nاللون المفضل: …\nغادي نصيفط ليكم تصويرة.",
+        msg_hello: "السلام عليكم Maison Lalla 👋\nعندي سؤال على القفاطن ديالكم.",
+        title: "ميزون لالة — قفاطن وتكاشط (تجريبي)",
+      },
+      en: {
+        demo: "Demo website — fictional boutique, built by", logo_sub: "Caftans · Salé",
+        nav_collection: "Collection", nav_made: "Made to measure", nav_gallery: "Gallery", nav_visit: "Boutique", nav_shop: "Shop the collection",
+        hero_eyebrow: "Caftans · Takchitas · Made to measure",
+        hero_title: "Moroccan elegance, <span>sewn by hand</span>",
+        hero_sub: "Caftans and takchitas hand-embroidered in our medina workshop. Buy, rent or have one made to measure for weddings and celebrations.",
+        hero_shop: "Discover the collection", hero_made: "Made to measure", hero_ship: "Delivery across Morocco", hero_place: "Medina of Salé",
+        st1: "Hand embroidery", st2: "Buy or rent", st3: "Free alterations", st4: "Order on WhatsApp",
+        col_eyebrow: "Collection", col_title: "This season's pieces", col_sub: "Pick your size, then order or book a rental directly on WhatsApp. Prices in dirhams.",
+        cat_all: "All", cat_caftan: "Caftans", cat_takchita: "Takchitas", cat_modern: "Modern",
+        c1: ["Zmorrod caftan", "Emerald velvet with hand-made gold trim."], c2: ["Andalous caftan", "Flowing printed crepe with matching belt."],
+        c3: ["Azur caftan", "Midnight blue with white patterns, perfect for summer."],
+        t1: ["Yaqout takchita", "Red and ivory two-piece, gold-thread embroidery."], t2: ["Lalla takchita", "Light chiffon with an embroidered belt."],
+        t3: ["Bridal takchita", "Ceremony piece with pearls and hand-made trim."],
+        n1: ["Fès lace dress", "White lace, modern cut, long sleeves."], n2: ["Blush pink dress", "Pink lace, perfect for engagements."],
+        n3: ["Riad kaftan", "Light green print for every day."],
+        tags: { new: "New", best: "Best-seller" },
+        cur: "MAD", rent: "Rental", per_day: "MAD / day", size: "Size",
+        buy: "Order", rent_btn: "Rent",
+        made_eyebrow: "Made to measure", made_title: "Your caftan, your way",
+        made_p: "Fabric, colour, embroidery and cut: our seamstresses create the piece you dream of, ready in three to four weeks.",
+        m1: "Send your idea", m1d: "A photo, a colour or an inspiration on WhatsApp.",
+        m2: "Fabric & measurements", m2d: "In the boutique or by video call, with our advice.",
+        m3: "Fitting & alterations", m3d: "One fitting before the finish, alterations included.",
+        made_btn: "Ask for a quote",
+        gal_eyebrow: "Gallery", gal_title: "Colour & craft",
+        visit_eyebrow: "The boutique", visit_title: "Come and try", hours_title: "Opening hours",
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], hrs: "10:00 – 21:00", fri: "15:00 – 21:00", closed: "Closed",
+        addr: "Rue des Tisserands, Medina — Salé (fictional address)", fake: "(demo number)",
+        foot: "fictional boutique, demo website.", made_by: "Website by", photos: "Photos",
+        wa_online: "online", wa_note: "On a real website, this button opens WhatsApp with this message already written, ready to send to the boutique.", wa_ok: "Got it",
+        msg_buy: (n, s, p) => `Hello Maison Lalla 👋\nI'd like to order: ${n}\nSize: ${s}\nPrice: ${p} MAD\nIs it available?`,
+        msg_rent: (n, s, p) => `Hello Maison Lalla 👋\nI'd like to rent: ${n}\nSize: ${s}\nPrice: ${p} MAD / day\nEvent date: …`,
+        msg_custom: "Hello Maison Lalla 👋\nI'd like a made-to-measure caftan.\nOccasion: …\nFavourite colour: …\nI'll send you an inspiration photo.",
+        msg_hello: "Hello Maison Lalla 👋\nI have a question about your caftans.",
+        title: "Maison Lalla — Caftans & Takchitas (demo)",
+      },
+    };
+
+    let lang = "fr", cat = "all";
+    const chosen = {};
+    try { lang = localStorage.getItem("ml_lang") || (navigator.language || "fr").slice(0, 2); } catch (e) {}
+    if (!T[lang]) lang = "fr";
+
+    const fmt = (n) => n.toLocaleString("fr-FR");
+
+    function renderProducts() {
+      const t = T[lang];
+      const list = PRODUCTS.filter((p) => cat === "all" || p.cat === cat);
+      document.getElementById("products").innerHTML = list.map((p, i) => {
+        const size = chosen[p.k] || p.sizes[Math.min(1, p.sizes.length - 1)];
+        return `<article class="product" style="animation-delay:${i * 50}ms">
+          <figure>
+            <img src="${U(p.img)}" alt="${t[p.k][0]}" loading="lazy">
+            ${p.tag ? `<span class="chip">${t.tags[p.tag]}</span>` : ""}
+            ${p.rent ? `<span class="chip rent">${t.rent} · ${fmt(p.rent)} ${t.per_day}</span>` : ""}
+          </figure>
+          <div class="p-body">
+            <div class="p-top"><h3>${t[p.k][0]}</h3><span class="p-price">${fmt(p.price)} ${t.cur}</span></div>
+            <p>${t[p.k][1]}</p>
+            <div class="sizes" aria-label="${t.size}">${p.sizes.map((s) => `<button data-k="${p.k}" data-s="${s}" class="${s === size ? "on" : ""}">${s}</button>`).join("")}</div>
+            <div class="p-actions">
+              <button class="btn btn-wa" data-order="buy" data-k="${p.k}"><i class="ri-whatsapp-line"></i>${t.buy}</button>
+              ${p.rent ? `<button class="btn btn-ghost" data-order="rent" data-k="${p.k}"><i class="ri-calendar-event-line"></i>${t.rent_btn}</button>` : ""}
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function renderHours() {
+      const t = T[lang], today = (new Date().getDay() + 6) % 7;
+      document.getElementById("hours").innerHTML = t.days.map((d, i) => {
+        const v = i === 4 ? t.fri : t.hrs;
+        return `<li class="${i === today ? "today" : ""}"><span>${d}</span><span>${v}</span></li>`;
+      }).join("");
+    }
+
+    function setLang(l) {
+      lang = l; const t = T[l];
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-t]").forEach((el) => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+      document.querySelectorAll("[data-t-html]").forEach((el) => { el.innerHTML = t[el.dataset.tHtml]; });
+      document.querySelectorAll(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
+      document.title = t.title;
+      renderProducts(); renderHours();
+      try { localStorage.setItem("ml_lang", l); } catch (e) {}
+    }
+
+    // Size choice + order buttons (event delegation)
+    document.addEventListener("click", (e) => {
+      const sz = e.target.closest(".sizes button");
+      if (sz) { chosen[sz.dataset.k] = sz.dataset.s; sz.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === sz)); return; }
+      const ob = e.target.closest("[data-order]");
+      if (!ob) return;
+      const t = T[lang], kind = ob.dataset.order;
+      let msg;
+      if (kind === "buy" || kind === "rent") {
+        const p = PRODUCTS.find((x) => x.k === ob.dataset.k);
+        const s = chosen[p.k] || p.sizes[Math.min(1, p.sizes.length - 1)];
+        msg = kind === "buy" ? t.msg_buy(t[p.k][0], s, fmt(p.price)) : t.msg_rent(t[p.k][0], s, fmt(p.rent));
+      } else msg = kind === "custom" ? t.msg_custom : t.msg_hello;
+      document.getElementById("bubble").textContent = msg;
+      document.getElementById("modal").classList.add("open");
+    });
+    const modal = document.getElementById("modal");
+    const closeModal = () => modal.classList.remove("open");
+    document.getElementById("modal-x").addEventListener("click", closeModal);
+    document.getElementById("modal-ok").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+    document.querySelectorAll(".filter").forEach((b) => b.addEventListener("click", () => {
+      cat = b.dataset.cat;
+      document.querySelectorAll(".filter").forEach((x) => x.classList.toggle("on", x === b));
+      renderProducts();
+    }));
+
+    const grid = document.getElementById("gallery-grid"), lb = document.getElementById("lightbox");
+    grid.innerHTML = GALLERY.map((id, i) => `<figure><img src="${U(id, i === 0 ? 1100 : 600)}" data-big="${U(id, 1600)}" alt="Gallery photo ${i + 1}" loading="lazy"></figure>`).join("");
+    grid.addEventListener("click", (e) => { const img = e.target.closest("img"); if (!img) return; lb.querySelector("img").src = img.dataset.big; lb.classList.add("open"); });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { lb.classList.remove("open"); closeModal(); } });
+
+    const bar = document.getElementById("top-bar"), links = document.getElementById("links");
+    const onScroll = () => bar.classList.toggle("scrolled", scrollY > 40);
+    addEventListener("scroll", onScroll); onScroll();
+    document.getElementById("burger").addEventListener("click", () => links.classList.toggle("open"));
+    links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
+
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    document.getElementById("y").textContent = new Date().getFullYear();
+    setLang(lang);
+  </script>
+</body>
+</html>
